@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Discipline — Daily Execution Tracker</title>
+  <meta name="description" content="Personal discipline operating system for daily execution and long-term tracking of life habits." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tracker.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- ─── Header ─────────────────────────────────────── -->
+    <header class="header" id="appHeader">
+      <div class="header-left">
+        <span class="logo-mark">◆</span>
+        <h1 class="logo-text">Discipline</h1>
+      </div>
+      <div class="header-right">
+        <time class="header-date" id="headerDate"></time>
+        <button class="btn btn-reset" id="resetDayBtn" title="Reset today's progress">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 4v6h6"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+          Reset Day
+        </button>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- ─── Stats Row ──────────────────────────────── -->
+      <section class="stats-grid" id="statsGrid" aria-label="Quick statistics"></section>
+
+      <!-- ─── Content Grid ───────────────────────────── -->
+      <div class="content-grid">
+        <!-- Left: Today's Checklist -->
+        <section class="panel checklist-panel" aria-label="Today's task checklist">
+          <div class="checklist-header">
+            <div class="progress-ring-wrap" id="progressRingWrap">
+              <svg class="progress-ring" width="110" height="110" viewBox="0 0 110 110">
+                <circle class="progress-ring__bg" cx="55" cy="55" r="48" />
+                <circle class="progress-ring__fill" id="progressRingFill" cx="55" cy="55" r="48" />
+              </svg>
+              <span class="progress-ring__label" id="progressRingLabel">0%</span>
+            </div>
+            <div class="checklist-meta">
+              <h2 class="panel-title">Today's Blocks</h2>
+              <p class="panel-subtitle" id="completionSummary">0 of 7 completed</p>
+            </div>
+          </div>
+          <ul class="task-list" id="taskList" role="list"></ul>
+        </section>
+
+        <!-- Right: History -->
+        <aside class="history-col">
+          <!-- Calendar -->
+          <section class="panel calendar-panel" aria-label="Monthly calendar">
+            <div class="calendar-header">
+              <button class="btn-icon" id="prevMonth" aria-label="Previous month">‹</button>
+              <h3 class="calendar-title" id="calendarTitle"></h3>
+              <button class="btn-icon" id="nextMonth" aria-label="Next month">›</button>
+            </div>
+            <div class="calendar-weekdays" aria-hidden="true">
+              <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+            </div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+          </section>
+
+          <!-- Recent Days -->
+          <section class="panel recent-panel" aria-label="Recent days">
+            <h3 class="panel-title">Recent Days</h3>
+            <div class="recent-list" id="recentList"></div>
+          </section>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- ─── Day Detail Modal ─────────────────────────────── -->
+  <div class="modal-overlay" id="modalOverlay" role="dialog" aria-modal="true" aria-label="Day detail view" hidden>
+    <div class="modal" id="dayDetailModal"></div>
+  </div>
+
+  <script src="tracker.js"></script>
+</body>
+</html>
